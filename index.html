@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Food Demand Forecasting</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0f172a;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+
+.container{
+    width:100%;
+    max-width:1300px;
+    min-height:750px;
+    display:flex;
+    border-radius:25px;
+    overflow:hidden;
+    background:#fff;
+    box-shadow:0 15px 40px rgba(0,0,0,0.35);
+}
+
+/* LEFT SECTION */
+
+.left-section{
+    width:50%;
+    position:relative;
+    background:
+    linear-gradient(rgba(0,0,0,0.5),
+    rgba(0,0,0,0.7)),
+    url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1400&auto=format&fit=crop');
+
+    background-size:cover;
+    background-position:center;
+
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:60px;
+}
+
+.content{
+    z-index:2;
+}
+
+.content h1{
+    font-size:48px;
+    line-height:1.2;
+    margin-bottom:25px;
+    font-weight:700;
+}
+
+.content p{
+    font-size:18px;
+    line-height:1.8;
+    color:#e2e8f0;
+    margin-bottom:40px;
+}
+
+.stats{
+    display:flex;
+    gap:20px;
+    margin-top:30px;
+}
+
+.card{
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(8px);
+    padding:20px;
+    border-radius:18px;
+    width:180px;
+    border:1px solid rgba(255,255,255,0.15);
+}
+
+.card h2{
+    font-size:22px;
+    margin-bottom:10px;
+}
+
+.card span{
+    color:#e2e8f0;
+    font-size:14px;
+}
+
+/* RIGHT SECTION */
+
+.right-section{
+    width:50%;
+    background:#ffffff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:50px;
+}
+
+form{
+    width:100%;
+    max-width:450px;
+}
+
+form h2{
+    font-size:34px;
+    margin-bottom:30px;
+    color:#0f172a;
+    font-weight:700;
+}
+
+.input-group{
+    margin-bottom:18px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:8px;
+    color:#334155;
+    font-weight:500;
+}
+
+.input-group input,
+.input-group select{
+    width:100%;
+    padding:14px;
+    border-radius:12px;
+    border:1px solid #cbd5e1;
+    font-size:15px;
+    transition:0.3s;
+    background:#fff;
+}
+
+.input-group input:focus,
+.input-group select:focus{
+    border-color:#2563eb;
+    outline:none;
+    box-shadow:0 0 10px rgba(37,99,235,0.2);
+}
+
+.input-hint{
+    margin-top:6px;
+    font-size:12px;
+    color:#64748b;
+    line-height:1.4;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    background:linear-gradient(to right,#2563eb,#1d4ed8);
+    color:white;
+    border:none;
+    border-radius:14px;
+    font-size:17px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+    margin-top:15px;
+}
+
+button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 20px rgba(37,99,235,0.3);
+}
+
+.result{
+    margin-top:25px;
+    padding:18px;
+    background:#eff6ff;
+    border-left:5px solid #2563eb;
+    border-radius:12px;
+    color:#1e3a8a;
+    font-size:20px;
+    font-weight:600;
+    text-align:center;
+    display:none;
+}
+
+.result.error{
+    background:#fef2f2;
+    border-left-color:#dc2626;
+    color:#991b1b;
+}
+
+button:disabled{
+    opacity:0.7;
+    cursor:not-allowed;
+    transform:none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+
+    .container{
+        flex-direction:column;
+    }
+
+    .left-section,
+    .right-section{
+        width:100%;
+    }
+
+    .left-section{
+        min-height:400px;
+    }
+
+    .content h1{
+        font-size:38px;
+    }
+}
+
+</style>
+
+<!-- MODEL_OPTIONS -->
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="left-section">
+
+        <div class="content">
+
+            <h1>Food Demand Forecasting</h1>
+
+            <p>
+                Predict restaurant food demand using Machine Learning.
+                Improve inventory planning, reduce food waste,
+                and optimize business operations with AI-powered forecasting.
+            </p>
+
+            <div class="stats">
+
+                <div class="card">
+                    <h2>AI Powered</h2>
+                    <span>Random Forest ML Model</span>
+                </div>
+
+                <div class="card">
+                    <h2>Real Time</h2>
+                    <span>Instant Predictions</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="right-section">
+
+        <form id="predictionForm">
+
+            <h2>Prediction Form</h2>
+
+            <div class="input-group">
+                <label for="week">Week</label>
+                <input type="number" id="week" name="week" placeholder="Enter Week" min="1" max="150" required>
+            </div>
+
+            <div class="input-group">
+                <label for="center_id">Center ID</label>
+                <select id="center_id" name="center_id" required>
+                    <option value="">Loading centers...</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="meal_id">Meal ID</label>
+                <select id="meal_id" name="meal_id" required>
+                    <option value="">Loading meals...</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="checkout_price">Checkout Price</label>
+                <input type="number" id="checkout_price" name="checkout_price" placeholder="Enter Checkout Price" step="0.01" min="0" required>
+            </div>
+
+            <div class="input-group">
+                <label for="base_price">Base Price</label>
+                <input type="number" id="base_price" name="base_price" placeholder="Enter Base Price" step="0.01" min="0" required>
+            </div>
+
+            <div class="input-group">
+                <label for="emailer_for_promotion">Emailer Promotion (0 or 1)</label>
+                <input type="number" id="emailer_for_promotion" name="emailer_for_promotion" placeholder="0 or 1" min="0" max="1" required>
+            </div>
+
+            <div class="input-group">
+                <label for="homepage_featured">Homepage Featured (0 or 1)</label>
+                <input type="number" id="homepage_featured" name="homepage_featured" placeholder="0 or 1" min="0" max="1" required>
+            </div>
+
+            <button type="submit" id="submitBtn">
+                Predict Demand
+            </button>
+
+            <div class="result" id="result"></div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+const form = document.getElementById("predictionForm");
+const resultBox = document.getElementById("result");
+const submitBtn = document.getElementById("submitBtn");
+const centerSelect = document.getElementById("center_id");
+const mealSelect = document.getElementById("meal_id");
+
+function fillSelect(select, values, labelPrefix) {
+    select.innerHTML = "";
+    values.forEach((value) => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = `${labelPrefix} ${value}`;
+        select.appendChild(option);
+    });
+}
+
+function applyOptions(data) {
+    fillSelect(centerSelect, data.center_ids, "Center");
+    fillSelect(mealSelect, data.meal_ids, "Meal");
+
+    const existingHint = mealSelect.parentElement.querySelector(".input-hint");
+    if (existingHint) {
+        existingHint.remove();
+    }
+
+    const hint = document.createElement("p");
+    hint.className = "input-hint";
+    hint.textContent =
+        `Use IDs from the training dataset. Reference IDs: center ${data.reference_center_id}, meal ${data.reference_meal_id}.`;
+    mealSelect.parentElement.appendChild(hint);
+}
+
+async function loadOptions() {
+    if (window.MODEL_OPTIONS) {
+        applyOptions(window.MODEL_OPTIONS);
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/options");
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.error || "Could not load valid IDs");
+        }
+        applyOptions(data);
+    } catch (error) {
+        centerSelect.innerHTML = "<option value=\"\">Failed to load</option>";
+        mealSelect.innerHTML = "<option value=\"\">Failed to load</option>";
+        resultBox.textContent =
+            "Could not load Center/Meal IDs. Open http://127.0.0.1:5000 (not the HTML file directly) and restart the server with: py app.py";
+        resultBox.classList.add("error");
+        resultBox.style.display = "block";
+    }
+}
+
+loadOptions();
+
+form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Predicting...";
+    resultBox.style.display = "none";
+    resultBox.classList.remove("error");
+
+    const payload = {
+        week: Number(document.getElementById("week").value),
+        center_id: Number(document.getElementById("center_id").value),
+        meal_id: Number(document.getElementById("meal_id").value),
+        checkout_price: Number(document.getElementById("checkout_price").value),
+        base_price: Number(document.getElementById("base_price").value),
+        emailer_for_promotion: Number(document.getElementById("emailer_for_promotion").value),
+        homepage_featured: Number(document.getElementById("homepage_featured").value)
+    };
+
+    try {
+        const response = await fetch("/predict", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Prediction failed");
+        }
+
+        resultBox.textContent =
+            `Predicted Food Demand: ${data.prediction} orders (model estimate: ${data.raw_prediction})`;
+        resultBox.style.display = "block";
+    } catch (error) {
+        resultBox.textContent = error.message;
+        resultBox.classList.add("error");
+        resultBox.style.display = "block";
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Predict Demand";
+    }
+});
+</script>
+
+</body>
+</html>
