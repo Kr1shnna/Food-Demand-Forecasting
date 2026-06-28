@@ -6,7 +6,7 @@ Food Demand Forecasting is a machine learning project that predicts the number o
 
 The project applies data preprocessing, feature engineering, regression modeling, and model evaluation to build a predictive system capable of estimating future food demand.
 
-> **Note:** This repository contains work completed as part of an academic data science project.
+
 
 ---
 
